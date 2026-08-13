@@ -6,7 +6,7 @@
 Summary:	Tool for filesystem snapshot management
 Name:		snapper
 Version:	0.13.1
-Release:	3
+Release:	4
 License:	GPLv2+
 Group:	Archiving/Backup
 Url:		https://snapper.io
