@@ -6,10 +6,10 @@
 Summary:	Tool for filesystem snapshot management
 Name:		snapper
 Version:	0.13.1
-Release:	4
+Release:	5
 License:	GPLv2+
 Group:	Archiving/Backup
-Url:		https://snapper.io
+Url:		http://snapper.io
 Source0:  https://github.com/openSUSE/snapper/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildRequires:	autoconf
 BuildRequires:	automake
