@@ -1,8 +1,6 @@
 %define libname %mklibname snapper
 %define devname %mklibname -d snapper
 
-%global snapper_svcs snapper-boot.service snapper-boot.timer snapper-cleanup.service snapper-cleanup.timer snapper-timeline.service snapper-timeline.timer snapperd.service
-
 Summary:	Tool for filesystem snapshot management
 Name:		snapper
 Version:	0.13.2
@@ -35,8 +33,9 @@ BuildRequires:	pkgconfig(ncurses)
 BuildRequires:	pkgconfig(pam)
 BuildRequires:	pkgconfig(zlib)
 Requires:	diffutils
+Requires:	jq
 Requires:	logrotate
-Requires:	%{libname} = %{version}-%{release}
+Requires:	%{libname} = %{EVRD}
 
 %description
 Manage filesystem snapshots and allow undo of system modifications.
@@ -47,8 +46,11 @@ Manage filesystem snapshots and allow undo of system modifications.
 %config(noreplace) %{_sysconfdir}/logrotate.d/%{name}
 %config(noreplace) %{_sysconfdir}/sysconfig/%{name}
 %dir %{_sysconfdir}/%{name}/configs
+%dir %{_sysconfdir}/%{name}/backup-configs
+%dir %{_sysconfdir}/%{name}/certs
 %{_bindir}/mksubvolume
 %{_bindir}/%{name}
+%{_bindir}/snapper-sync
 %{_bindir}/snapperd
 %{_bindir}/snbk
 %{_libexecdir}/%{name}/installation-helper
@@ -63,6 +65,10 @@ Manage filesystem snapshots and allow undo of system modifications.
 %{_datadir}/zsh/site-functions/_%{name}
 %{_unitdir}/%{name}-*.service
 %{_unitdir}/%{name}-*.timer
+%dir %{_unitdir}/snapper-boot.timer.d
+%dir %{_unitdir}/snapper-timeline.timer.d
+%{_unitdir}/snapper-boot.timer.d/10-snapper-sync-override.conf
+%{_unitdir}/snapper-timeline.timer.d/10-snapper-sync-override.conf
 %{_unitdir}/snapperd.service
 %{_prefix}/lib/pam_%{name}/*.sh
 %{_prefix}/lib/zypp/plugins/commit/%{name}-zypp-plugin
@@ -73,18 +79,9 @@ Manage filesystem snapshots and allow undo of system modifications.
 %{_mandir}/man8/pam_snapper.8.*
 %{_mandir}/man8/%{name}-zypp-plugin.8.*
 %{_mandir}/man8/%{name}.8.*
+%{_mandir}/man8/snapper-sync.8.*
 %{_mandir}/man8/snapperd.8.*
 %{_mandir}/man8/snbk.8.*
-
-
-%post
-%systemd_post %{snapper_svcs}
- 
-%preun
-%systemd_preun %{snapper_svcs}
- 
-%postun
-%systemd_postun_with_restart %{snapper_svcs}
 
 #-----------------------------------------------------------------------------
 
@@ -109,7 +106,7 @@ management.
 %package -n %{devname}
 Summary:		Development files for %{name}
 Group:	Development/C++
-Requires:	%{libname} = %{version}-%{release}
+Requires:	%{libname} = %{EVRD}
 #Requires:	%%{name} = %%{version}-%%{release}
 
 %description -n %{devname}
