@@ -25,6 +25,7 @@ BuildRequires:	boost-devel
 BuildRequires:	pkgconfig(dbus-1)
 BuildRequires:	pkgconfig(ext2fs)
 BuildRequires:	pkgconfig(json-c)
+BuildRequires:	pkgconfig(libcrypto)
 BuildRequires:	pkgconfig(libacl)
 BuildRequires:	pkgconfig(libbtrfsutil)
 BuildRequires:	pkgconfig(libselinux)
